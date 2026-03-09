@@ -5,8 +5,9 @@
 void App::Start() {
     LOG_TRACE("Start");
 
-    m_Giraffe = std::make_shared<Character>(GA_RESOURCE_DIR"/Image/Character/gray.png");
+    m_Giraffe = std::make_shared<Character>(GA_RESOURCE_DIR"/Image/Character/giraffe.png");
     m_Giraffe->SetPosition({-112.5f, -140.5f});
+    //m_Giraffe->m_Transform.scale = glm::vec2(1.0f,1.0f);
     m_Giraffe->SetZIndex(50);
     m_Root.AddChild(m_Giraffe);
 
@@ -37,6 +38,18 @@ void App::Start() {
     }
 
     // TODO: The counting down ball for phase 6
+    std::vector<std::string> ballImages;
+    ballImages.reserve(4);
+    for (int i = 0; i < 3; ++i) {
+        ballImages.emplace_back(GA_RESOURCE_DIR"/Image/Character/ball-" + std::to_string(i+1) + ".png");
+    }
+    ballImages.emplace_back(GA_RESOURCE_DIR"/Image/Character/ball-ok.png");
+    m_Ball = std::make_shared<AnimatedCharacter>(ballImages);
+    m_Ball->SetLooping(false);
+    m_Ball->SetVisible(false);
+    m_Root.AddChild(m_Ball);
+
+
 
     m_PRM = std::make_shared<PhaseResourceManger>();
     m_Root.AddChildren(m_PRM->GetChildren());
